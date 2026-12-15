@@ -19,7 +19,7 @@
   const successEl = document.querySelector('.form-success');
   const submitBtn = form.querySelector('button[type="submit"]');
 
-  // ===== Pré-seleção de plano via ?plano=Essencial|Acelerador|Intensivo =====
+  // ===== Pré-seleção de plano via ?plano=<value de uma opção do #f-plano> =====
   try {
     const params = new URLSearchParams(window.location.search);
     const planoParam = params.get('plano');
@@ -34,29 +34,14 @@
     }
   } catch (_) { /* noop */ }
 
-  // ===== Captura de UTMs e referrer =====
+  // ===== Origem do visitante (guardada por medicao.js na primeira página) =====
   try {
-    const params = new URLSearchParams(window.location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((key) => {
-      const v = params.get(key);
-      if (v) {
-        const input = form.querySelector('input[name="' + key + '"]');
-        if (input) input.value = v.slice(0, 200);
-      }
-    });
-    // Persiste em sessionStorage para sobreviver à navegação interna
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((key) => {
       const input = form.querySelector('input[name="' + key + '"]');
-      if (!input) return;
-      if (input.value) {
-        sessionStorage.setItem('ht_' + key, input.value);
-      } else {
-        const saved = sessionStorage.getItem('ht_' + key);
-        if (saved) input.value = saved;
-      }
+      if (input) input.value = sessionStorage.getItem('ht_' + key) || '';
     });
     const refInput = form.querySelector('input[name="referrer"]');
-    if (refInput) refInput.value = (document.referrer || '').slice(0, 300);
+    if (refInput) refInput.value = sessionStorage.getItem('ht_referrer') || (document.referrer || '').slice(0, 300);
   } catch (_) { /* noop */ }
 
   // ===== Sanitização leve do telefone (aceita formato internacional) =====
@@ -154,6 +139,15 @@
       clearError('nivel', nivelEl);
     }
 
+    // Objetivo (select obrigatório)
+    const objetivoEl = form.querySelector('#f-origem');
+    if (!objetivoEl.value) {
+      showError('origem', 'Escolhe o seu objetivo.', objetivoEl);
+      firstInvalid = firstInvalid || objetivoEl;
+    } else {
+      clearError('origem', objetivoEl);
+    }
+
     // LGPD (obrigatório)
     const lgpdEl = form.querySelector('input[name="consent_lgpd"]');
     if (!lgpdEl.checked) {
@@ -181,6 +175,7 @@
   liveClear('#f-email', 'email');
   liveClear('#f-whatsapp', 'whatsapp');
   liveClear('#f-nivel', 'nivel');
+  liveClear('#f-origem', 'origem');
   const lgpd = form.querySelector('input[name="consent_lgpd"]');
   if (lgpd) lgpd.addEventListener('change', (e) => clearError('consent_lgpd', e.target));
 

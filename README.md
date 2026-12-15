@@ -30,6 +30,7 @@ Stack: **HTML + CSS + JavaScript vanilla**. Zero dependências, zero build step,
 ├── styles/styles.css             Folha única para todo o site
 ├── scripts/
 │   ├── main.js                   Reveal, FAQ, smooth scroll, nav shadow, ano dinâmico
+│   ├── medicao.js                Guarda a origem da visita (UTMs) e mede cliques no WhatsApp (evento whatsapp_click)
 │   └── includes.js               Carrega partials de nav/footer via fetch
 ├── partials/
 │   ├── nav.html                  Markup do nav + announcement bar
@@ -77,7 +78,7 @@ Com `?embed=1`:
 
 - **Sem Google Analytics**: o `gtag.js` nem é baixado (nenhum pedido a `googletagmanager.com`). Isso depende só de `embed=1` na URL, seja quem for a página-mãe.
 - O `<head>` marca `<html class="ht-embed">` antes de qualquer pintura, mas só quando a página está no topo da janela ou a página-mãe é o portal (`https://portal.heyteacher.com.br`) ou `localhost`/`127.0.0.1` (desenvolvimento do portal). Num iframe de outro site, `?embed=1` só desliga o GA: nav, rodapé, WhatsApp e CTA continuam. O resto do modo depende dessa classe.
-- `scripts/includes.js` não busca nav nem rodapé (que traz o WhatsApp flutuante). Por garantia, `atividades/styles/atividades.css` esconde nav, overlay, rodapé, WhatsApp e a faixa de CTA (`.ac-cta-band`, "Agendar aula gratuita"): o `includes.js` é carregado sem `?v=` e uma versão antiga em cache ainda injetaria nav e rodapé. Não reduza essa lista de seletores.
+- `scripts/includes.js` não busca nav nem rodapé (que traz o WhatsApp flutuante). Por garantia, `atividades/styles/atividades.css` esconde nav, overlay, rodapé, WhatsApp e a faixa de CTA (`.ac-cta-band`, "Agendar aula gratuita"): uma versão antiga do `includes.js` em cache ainda injetaria nav e rodapé. Não reduza essa lista de seletores.
 - O botão "Levels" do topo (que sairia do jogo para a página de nível) fica invisível. O botão de voltar da tela de um tema ("Themes", "Texts", "Rounds") continua, porque `puzzles.js` lhe dá a classe `ht-in-game`.
 - A navegação dentro do jogo mantém `embed=1`. Qualquer outro link abre em nova aba (rede de segurança no fim de `common.js`), e a tela de erro de carregamento não mostra "Ver todas as atividades".
 - A tela do jogo ocupa a altura do iframe (`--nav-h: 0px`; mínimo de 480 px a partir de 901 px de largura do iframe, porque no portal o iframe tem no máximo ~990 px; o jogo da memória e os Cartões só a partir de 1101 px). Até 900 px o jogo mantém a altura natural e rola dentro do iframe.
@@ -120,7 +121,7 @@ O GitHub Pages publica automaticamente no `heyteacher.com.br` (CNAME já configu
 - **CTAs de WhatsApp**: sempre `https://wa.me/5534992365872?text=<msg URL-encoded>` com mensagem contextual ao botão.
 - **JSON-LD**: cada página tem seu próprio schema relevante (EducationalOrganization, Person, Service, EducationalOccupationalCredential, FAQPage, ContactPage).
 
-- **Cache do CSS**: ao alterar `styles/styles.css` ou `styles/tokens.css`, troque o `?v=` desses arquivos em todas as páginas (hoje `20261215-1`). Sem isso, quem já visitou o site pode ver o HTML novo com o CSS antigo.
+- **Cache de CSS e scripts**: ao alterar `styles/*.css` ou `scripts/*.js`, troque o `?v=` em todas as páginas (hoje `20261215-2`). Sem isso, quem já visitou o site pode ver o HTML novo com o CSS antigo.
 
 ## TODOs futuros
 

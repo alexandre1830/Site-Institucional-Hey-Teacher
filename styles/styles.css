@@ -491,6 +491,18 @@ body.nav-open .nav-overlay {
 }
 .hero.in-view-6 .hero-bottom { opacity: 1; transform: translateY(0); }
 
+/* Nota do Google logo abaixo do botão */
+.hero-proof {
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 4px 8px;
+  margin-top: clamp(-20px, -1.5vw, -12px);
+  color: var(--ink-soft); font-size: .95rem; text-decoration: none;
+}
+.hero-proof strong { color: var(--navy); }
+.hero-proof-g { width: 18px; height: 18px; }
+.hero-proof-stars { color: var(--red); letter-spacing: 1px; }
+.hero-proof:hover span:last-child { text-decoration: underline; }
+
 /* Subtítulo em Jakarta, tamanho e cor distintos */
 .hero-subtitle {
   font-family: var(--font-sans);
@@ -1514,6 +1526,41 @@ footer { background: var(--navy-deep); color: rgba(var(--white-rgb), .6); paddin
 .method-intro .problem-visual { min-height: 300px; }
 @media (min-width: 900px) {
   .method-intro .problem-visual { min-height: 0; }
+}
+
+/* ===== AULA GRATUITA (home) ===== */
+.trial { background: var(--off-white); }
+.trial-grid { display: grid; gap: 40px; }
+.trial h2 + p { color: var(--ink-soft); font-size: 1.08rem; line-height: 1.65; margin: 18px 0 28px; max-width: 46ch; }
+.trial-note { color: var(--ink-soft); font-size: .92rem; margin-top: 14px; }
+.trial-steps { list-style: none; counter-reset: passo; margin: 0; padding: 0; }
+.trial-steps li {
+  counter-increment: passo;
+  position: relative;
+  padding: 24px 0 24px 64px;
+  border-top: 1px solid rgba(var(--navy-rgb), .12);
+}
+.trial-steps li:first-child { border-top: none; padding-top: 0; }
+.trial-steps li:last-child { padding-bottom: 0; }
+.trial-steps li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0; top: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--white);
+  font-weight: 700;
+}
+.trial-steps li:first-child::before { top: 0; }
+.trial-steps h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 6px; }
+.trial-steps p { color: var(--ink-soft); line-height: 1.6; }
+@media (min-width: 900px) {
+  .trial-grid { grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: center; }
+}
+@media (max-width: 559px) {
+  .trial .btn { width: 100%; justify-content: center; }
+  .trial-note { text-align: center; }
 }
 
 /* ===== NOTA SOBRE GRAMÁTICA (home e /metodologia/) ===== */
