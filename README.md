@@ -129,4 +129,3 @@ O GitHub Pages publica automaticamente no `heyteacher.com.br` (CNAME já configu
 - [ ] Revisão jurídica das páginas `politica-de-privacidade` e `termos-de-uso` antes da publicação definitiva.
 - [ ] Adicionar Plausible ou GA4 quando fizer sentido medir tráfego.
 - [ ] Blog (futura fase) — adicionar `/blog/` com posts mensais de inglês prático.
-- [ ] Imagem OG dedicada (atualmente OG aponta para o logo).
