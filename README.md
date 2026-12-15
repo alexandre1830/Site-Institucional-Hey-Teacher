@@ -10,7 +10,7 @@ Stack: **HTML + CSS + JavaScript vanilla**. Zero dependências, zero build step,
 /
 ├── index.html                    Home (landing page principal)
 ├── sobre/index.html              Professor + filosofia + história da marca
-├── metodologia/index.html        7 pilares aprofundados + timeline da aula
+├── metodologia/index.html        Metodologia imersiva: 4 pilares (conversação é o principal)
 ├── planos/index.html             3 planos + comparativo + duplas + FAQ de preço
 ├── certificacao/index.html       CEFR explicado + amostra do certificado
 ├── contato/index.html            WhatsApp + outros canais

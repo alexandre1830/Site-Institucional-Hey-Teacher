@@ -824,6 +824,12 @@ body.nav-open .nav-overlay {
 @media (min-width: 700px)  { .method-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .method-grid { grid-template-columns: repeat(3, 1fr); } }
 
+/* 4 habilidades: conversação na linha de cima, as outras três embaixo */
+@media (min-width: 700px) {
+  .method-grid--skills { grid-template-columns: repeat(3, 1fr); }
+  .method-grid--skills .method-card.bonus { grid-column: 1 / -1; }
+}
+
 .method-card {
   background: var(--off-white);
   padding: 32px 28px;
@@ -1482,6 +1488,19 @@ footer { background: var(--navy-deep); color: rgba(var(--white-rgb), .6); paddin
   .method-intro .problem-visual { min-height: 0; }
 }
 
+/* ===== NOTA SOBRE GRAMÁTICA (home e /metodologia/) ===== */
+.grammar-note {
+  margin: 28px 0;
+  padding: 26px 30px;
+  background: var(--off-white);
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+}
+.grammar-note h2, .grammar-note h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: 10px; color: var(--navy); }
+.grammar-note p { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; }
+.grammar-note p + p { margin-top: 10px; }
+.grammar-note strong { color: var(--navy); }
+
 /* ===== PILAR EXPANDIDO (página /metodologia/) ===== */
 .pillar {
   display: grid;
@@ -1514,7 +1533,7 @@ footer { background: var(--navy-deep); color: rgba(var(--white-rgb), .6); paddin
   letter-spacing: .1em;
   margin-bottom: 4px;
 }
-.pillar h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); margin-bottom: 12px; }
+.pillar .pillar-title { font-size: clamp(1.3rem, 2vw, 1.7rem); margin-bottom: 12px; }
 .pillar p { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; margin-bottom: 12px; }
 .pillar .example {
   margin-top: 14px;
