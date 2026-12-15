@@ -824,12 +824,6 @@ body.nav-open .nav-overlay {
 @media (min-width: 700px)  { .method-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .method-grid { grid-template-columns: repeat(3, 1fr); } }
 
-/* 4 habilidades: conversação na linha de cima, as outras três embaixo */
-@media (min-width: 700px) {
-  .method-grid--skills { grid-template-columns: repeat(3, 1fr); }
-  .method-grid--skills .method-card.bonus { grid-column: 1 / -1; }
-}
-
 .method-card {
   background: var(--off-white);
   padding: 32px 28px;
@@ -888,6 +882,40 @@ body.nav-open .nav-overlay {
 .method-card.bonus .ic { background: var(--red); color: var(--white); }
 .method-card.bonus h3 { color: var(--white); }
 .method-card.bonus p { color: rgba(var(--white-rgb), .78); }
+
+/* 4 habilidades (home). Celular: cartões empilhados. 480–799px: ícone ao lado do texto.
+   A partir de 800px: conversação na linha de cima, as outras três embaixo. */
+.method-grid--skills { grid-template-columns: 1fr; }
+@media (max-width: 479px) {
+  .method-grid--skills { gap: 14px; }
+  .method-grid--skills .method-card { padding: 24px 22px; }
+  .method-grid--skills .method-card .ic { margin-bottom: 16px; }
+}
+@media (min-width: 480px) {
+  .method-grid--skills .method-card.bonus { padding: 34px 32px; }
+  .method-grid--skills .method-card.bonus h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+  .method-grid--skills .method-card.bonus p { font-size: 1.05rem; max-width: 62ch; }
+}
+@media (min-width: 480px) and (max-width: 799px) {
+  .method-grid--skills .method-card { padding-right: 90px; }
+}
+@media (min-width: 480px) {
+  .method-grid--skills .method-card.bonus { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: start; }
+  .method-grid--skills .method-card.bonus .ic { grid-row: 1 / span 2; margin-bottom: 0; }
+}
+@media (min-width: 480px) and (max-width: 799px) {
+  .method-grid--skills .method-card { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: start; }
+  .method-grid--skills .method-card .ic { grid-row: 1 / span 2; margin-bottom: 0; }
+}
+@media (min-width: 800px) {
+  .method-grid--skills { grid-template-columns: repeat(3, 1fr); }
+  .method-grid--skills .method-card.bonus { grid-column: 1 / -1; padding: 40px 120px 40px 40px; }
+  .method-grid--skills .method-card.bonus .ic { width: 64px; height: 64px; border-radius: 16px; }
+  .method-grid--skills .method-card.bonus .ic svg { width: 30px; height: 30px; }
+}
+/* Blocos abaixo dos cartões na mesma largura da grade */
+.method-grid--skills ~ .grammar-note { margin: 18px 0; }
+.method-grid--skills ~ .games-callout { max-width: none; margin-top: 18px; }
 
 /* Chamada para os jogos e atividades extras (home e metodologia) */
 .games-callout {
@@ -1499,6 +1527,7 @@ footer { background: var(--navy-deep); color: rgba(var(--white-rgb), .6); paddin
 .grammar-note h2, .grammar-note h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: 10px; color: var(--navy); }
 .grammar-note p { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; }
 .grammar-note p + p { margin-top: 10px; }
+@media (max-width: 479px) { .grammar-note { padding: 22px 20px; } }
 .grammar-note strong { color: var(--navy); }
 
 /* ===== PILAR EXPANDIDO (página /metodologia/) ===== */

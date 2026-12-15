@@ -120,6 +120,8 @@ O GitHub Pages publica automaticamente no `heyteacher.com.br` (CNAME já configu
 - **CTAs de WhatsApp**: sempre `https://wa.me/5534992365872?text=<msg URL-encoded>` com mensagem contextual ao botão.
 - **JSON-LD**: cada página tem seu próprio schema relevante (EducationalOrganization, Person, Service, EducationalOccupationalCredential, FAQPage, ContactPage).
 
+- **Cache do CSS**: ao alterar `styles/styles.css` ou `styles/tokens.css`, troque o `?v=` desses arquivos em todas as páginas (hoje `20261215-1`). Sem isso, quem já visitou o site pode ver o HTML novo com o CSS antigo.
+
 ## TODOs futuros
 
 - [ ] Substituir os depoimentos da home por reais (atualmente placeholders identificados em `index.html`).
