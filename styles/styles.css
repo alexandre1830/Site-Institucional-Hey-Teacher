@@ -498,7 +498,6 @@ body.nav-open .nav-overlay {
   margin-top: clamp(-20px, -1.5vw, -12px);
   color: var(--ink-soft); font-size: .95rem; text-decoration: none;
 }
-.hero-proof strong { color: var(--navy); }
 .hero-proof-g { width: 18px; height: 18px; }
 .hero-proof-stars { color: var(--red); letter-spacing: 1px; }
 .hero-proof:hover span:last-child { text-decoration: underline; }
