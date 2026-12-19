@@ -1757,6 +1757,12 @@ footer { background: var(--navy-deep); color: rgba(var(--white-rgb), .6); paddin
 .prose ul, .prose ol { margin: 0 0 16px 22px; }
 .prose li { margin-bottom: 8px; }
 .prose strong { color: var(--navy); }
+.prose a { color: var(--red); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: .96em; line-height: 1.45; }
+.prose th, .prose td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(3, 45, 111, .16); }
+.prose th { color: var(--navy); font-weight: 700; border-bottom-width: 2px; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose .post-sources { font-size: .88em; }
 .prose .last-update {
   font-family: var(--font-mono);
   font-size: .76rem;

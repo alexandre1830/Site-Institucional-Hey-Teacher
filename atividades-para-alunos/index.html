@@ -7,7 +7,14 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-JXD2KCQXS0');
+  // Quem chega pelo redirecionamento de /atividades/ mantém o site de origem real
+  gtag('config', 'G-JXD2KCQXS0', (function () {
+    try {
+      var origem = sessionStorage.getItem('ht_referrer');
+      if (origem && document.referrer.indexOf(location.origin + '/atividades/') === 0) return { page_referrer: origem };
+    } catch (_) {}
+    return {};
+  })());
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles/tokens.css?v=20261215-2">
-<link rel="stylesheet" href="/styles/styles.css?v=20261217-1">
+<link rel="stylesheet" href="/styles/styles.css?v=20261218-1">
 </head>
 <body>
 
@@ -37,7 +44,7 @@
       <p>Palavras cruzadas, caça-palavras, jogo da memória, quiz de gramática, interpretação de texto, cartões de conversação e outras atividades, do A1 ao C2, passaram a fazer parte do portal do aluno da Hey, Teacher!™, junto com o material das aulas.</p>
       <p>Quer ter acesso e, de quebra, aprender a falar inglês com aulas particulares? Comece por uma aula gratuita.</p>
       <div class="final-cta">
-        <a href="/contato/#agendar" class="btn btn-primary">Agendar aula gratuita →</a>
+        <a href="/contato/?botao=atividades-para-alunos#agendar" class="btn btn-primary">Agendar aula gratuita →</a>
         <a href="https://portal.heyteacher.com.br" class="btn btn-ghost">Já sou aluno: entrar no portal</a>
       </div>
     </div>
@@ -46,7 +53,7 @@
 
 <div data-include="footer"></div>
 
-<script src="/scripts/medicao.js?v=20261215-2" defer></script>
+<script src="/scripts/medicao.js?v=20261218-1" defer></script>
 <script src="/scripts/includes.js?v=20261215-2" defer></script>
 <script src="/scripts/main.js?v=20261215-2" defer></script>
 </body>

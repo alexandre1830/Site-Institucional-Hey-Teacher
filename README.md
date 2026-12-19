@@ -31,6 +31,7 @@ Stack: **HTML + CSS + JavaScript vanilla**. Zero dependências, zero build step,
 ├── scripts/
 │   ├── main.js                   Reveal, FAQ, smooth scroll, nav shadow, ano dinâmico
 │   ├── medicao.js                Guarda a origem da visita (UTMs) e mede cliques no WhatsApp (evento whatsapp_click)
+│   ├── atividades-pausadas.js    Redireciona /atividades/ para o aviso, mantendo a origem da visita
 │   └── includes.js               Carrega partials de nav/footer via fetch
 ├── partials/
 │   ├── nav.html                  Markup do nav + announcement bar

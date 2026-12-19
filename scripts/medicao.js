@@ -6,7 +6,9 @@
   try {
     const UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
     const params = new URLSearchParams(window.location.search);
-    if (UTMS.some((key) => params.get(key))) {
+    // utm_source=site vinha de botões internos antigos: não é origem de visita.
+    // Para identificar um botão do próprio site, use ?botao= (lido por agendar.js).
+    if (params.get('utm_source') !== 'site' && UTMS.some((key) => params.get(key))) {
       // Campanha nova substitui a anterior por inteiro, sem misturar as duas
       UTMS.forEach((key) => sessionStorage.setItem('ht_' + key, (params.get(key) || '').slice(0, 200)));
     }

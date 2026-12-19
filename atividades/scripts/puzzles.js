@@ -193,11 +193,11 @@ function createCompletionDialog({ activity, level, levelData, puzzleIndex, onClo
   return { open, close: hide, isOpen };
 }
 
-// The UTMs reach the contact form (agendar.js), which also preselects "Jogos e atividades do site"
+// ?botao= identifies this button in the contact form (agendar.js). No UTMs here: on
+// internal links they would overwrite where the visitor came from.
 function addLessonInvite(card, activity, level) {
   if (!card || card.querySelector('.pz-modal-cta')) return;
-  const url = `/contato/?utm_source=site&utm_medium=jogo&utm_campaign=${activity.slug}` +
-              `&utm_content=fim-de-partida-${level}#agendar`;
+  const url = `/contato/?botao=${activity.slug}-fim-de-partida-${level}#agendar`;
   const box = document.createElement('div');
   box.className = 'pz-modal-cta';
   box.innerHTML = `

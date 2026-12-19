@@ -42,6 +42,9 @@
     });
     const refInput = form.querySelector('input[name="referrer"]');
     if (refInput) refInput.value = sessionStorage.getItem('ht_referrer') || (document.referrer || '').slice(0, 300);
+    // Botão interno que trouxe até aqui (?botao=), sem mexer na origem da visita
+    const botaoInput = form.querySelector('input[name="botao_do_site"]');
+    if (botaoInput) botaoInput.value = (new URLSearchParams(window.location.search).get('botao') || '').slice(0, 100);
   } catch (_) { /* noop */ }
 
   // ===== Sanitização leve do telefone (aceita formato internacional) =====
@@ -243,6 +246,7 @@
           lead_source: data.get('como_conheceu') || '(não informado)',
           utm_medium: data.get('utm_medium') || '',
           utm_campaign: data.get('utm_campaign') || '',
+          botao_do_site: data.get('botao_do_site') || '',
         });
       }
 
